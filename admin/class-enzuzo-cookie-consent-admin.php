@@ -72,7 +72,7 @@ class Enzuzo_Cookie_Consent_Admin {
 		 */
 
         enzuzo_cookie_consent_enqueue_scripts();
-        wp_add_inline_script('enzuzo_cookie_consent', '<script>window.__enzuzoConfig = window.__enzuzoConfig ?? {};window.__enzuzoConfig.bannerMode = \'optin\';</script>', 'before');
+        wp_add_inline_script('enzuzo_cookie_consent', 'window.__enzuzoConfig = window.__enzuzoConfig ?? {};window.__enzuzoConfig.bannerMode = \'optin\';', 'before');
     }
 
     public function settings_menu_init() {
