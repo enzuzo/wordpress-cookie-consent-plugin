@@ -15,7 +15,9 @@
  * Plugin Name:       Enzuzo Cookie Consent
  * Plugin URI:        https://www.enzuzo.com/consent-management-software
  * Description:       Enzuzo Cookie Consent is a cookie consent management that builds trust and keeps you compliant.
- * Version:           1.1.1
+ * Version:           1.1.2
+ * Requires at least: 6.7
+ * Requires PHP:      7.4
  * Author:            Enzuzo Inc.
  * Author URI:        http://www.enzuzo.com/
  * License:           GPL-2.0+
@@ -28,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit('ABSPATH not defined');
 }
 
-define( 'ENZUZO_PLUGIN_VERSION', '1.1.1' );
+define( 'ENZUZO_PLUGIN_VERSION', '1.1.2' );
 
 add_filter('wp_consent_api_registered_' . plugin_basename( __FILE__ ), '__return_true');
 
@@ -104,10 +106,7 @@ function enzuzo_cookie_consent_enqueue_scripts() {
 
     if (get_option('enzuzo_cookie_consent_enable_wp_consent')) {
         if ( class_exists( 'WP_CONSENT_API' ) ) {
-            function my_set_consenttype(){
-                return 'optin';
-            }
-            add_filter( 'wp_get_consent_type', 'my_set_consenttype');
+            add_filter( 'wp_get_consent_type', 'enzuzo_cookie_consent_get_consent_type' );
             $enzuzo_wp_consent_callback = '
                 function onSetConsent({ analytics, functional, marketing, preferences }) {
                     const consentMap = {
@@ -136,31 +135,35 @@ function enzuzo_cookie_consent_enqueue_scripts() {
         }
     }
 
-    function enzuzo_cookie_consent_add_attributes($tag, $handle) {
-        $scripts = array('enzuzo_cookie_consent');
-        $attributes = array();
+    add_filter( 'script_loader_tag', 'enzuzo_cookie_consent_add_attributes', 10, 2 );
+}
 
-        foreach($scripts as $script) {
-            if ($script === $handle) {
-                $auto_blocking = get_option('enzuzo_cookie_consent_auto_blocking');
-                if ($auto_blocking) {
-                    $attributes[] = "auto-blocking=\"$auto_blocking\"";
-                }
+function enzuzo_cookie_consent_get_consent_type() {
+    return 'optin';
+}
 
-                if (count($attributes) > 0) {
-                    $attributes_str = ' ' . implode(' ', $attributes);
-                } else {
-                    $attributes_str = '';
-                }
+function enzuzo_cookie_consent_add_attributes($tag, $handle) {
+    $scripts = array('enzuzo_cookie_consent');
+    $attributes = array();
 
-                return str_replace(' src', $attributes_str . ' src', $tag);
+    foreach($scripts as $script) {
+        if ($script === $handle) {
+            $auto_blocking = get_option('enzuzo_cookie_consent_auto_blocking');
+            if ($auto_blocking) {
+                $attributes[] = 'auto-blocking="' . esc_attr($auto_blocking) . '"';
             }
-        }
 
-        return $tag;
+            if (count($attributes) > 0) {
+                $attributes_str = ' ' . implode(' ', $attributes);
+            } else {
+                $attributes_str = '';
+            }
+
+            return str_replace(' src', $attributes_str . ' src', $tag);
+        }
     }
 
-    add_filter( 'script_loader_tag', 'enzuzo_cookie_consent_add_attributes', 10, 2 );
+    return $tag;
 }
 
 /**

@@ -2,8 +2,9 @@
 Contributors: enzuzo
 Tags: banner, cookie consent, GDPR, CCPA, privacy
 Requires at least: 6.7
-Tested up to: 6.8
-Stable tag: 1.1.1
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +44,11 @@ Once an account is created, you can find the installation code snippet or UUID u
 [https://app.enzuzo.com/settings/cookiebar/add-to-website](https://app.enzuzo.com/settings/cookiebar/add-to-website)
 
 == Changelog ==
+
+= 1.1.2 =
+* Tested with WordPress 7.1 and PHP 8.6
+* Fixed a notice on the Preview tab when WP_DEBUG is enabled
+* Prefixed an internal function name to avoid conflicts with other plugins
 
 = 1.1.1 =
 * Bug Fixes

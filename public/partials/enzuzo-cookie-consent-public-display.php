@@ -9,6 +9,9 @@
  * @package    Enzuzo_Cookie_Consent
  * @subpackage Enzuzo_Cookie_Consent/public/partials
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit('ABSPATH not defined');
+}
 ?>
 
 <!-- This file should primarily consist of HTML with a little bit of PHP. -->
